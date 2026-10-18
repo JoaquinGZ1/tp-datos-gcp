@@ -1,0 +1,7 @@
+[
+  {"name": "fecha_hora",       "type": "DATETIME", "mode": "NULLABLE"},
+  {"name": "temperatura_c",    "type": "FLOAT64", "mode": "NULLABLE"},
+  {"name": "precipitacion_mm", "type": "FLOAT64", "mode": "NULLABLE"},
+  {"name": "viento_kmh",       "type": "FLOAT64", "mode": "NULLABLE"},
+  {"name": "codigo_clima",     "type": "STRING", "mode": "NULLABLE"}
+]
