@@ -1,0 +1,36 @@
+version: 2
+
+# Staging: se testean claves, valores obligatorios y formatos (clase 4).
+
+models:
+  - name: stg_viajes
+    description: Viajes sin filas duplicadas y con las columnas tipadas.
+    columns:
+      - name: pickup_datetime
+        data_tests:
+          - not_null
+      - name: dropoff_datetime
+        description: Se convierte desde dos formatos con SAFE.PARSE_DATETIME.
+        data_tests:
+          # una conversión con SAFE deja nulo lo que no entiende, sin avisar:
+          # este test detecta si apareció un formato nuevo
+          - not_null
+      - name: pickup_location_id
+        data_tests:
+          - not_null
+
+  - name: stg_clima
+    description: Una medición por hora, sin horas repetidas.
+    columns:
+      - name: fecha_hora
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_zonas
+    description: Una fila por zona, con el id como entero.
+    columns:
+      - name: zone_id
+        data_tests:
+          - unique
+          - not_null

@@ -1,0 +1,40 @@
+version: 2
+
+# Marts: se testean la granularidad y las reglas de negocio (clase 4).
+# La granularidad de viajes_validos y las reglas de viaje válido
+# se verifican con los tests singulares de dbt/tests/.
+
+models:
+  - name: viajes_validos
+    description: Un viaje válido por fila, con su zona de subida y el clima de su hora.
+    columns:
+      - name: fecha_subida
+        data_tests:
+          - not_null
+      - name: pickup_location_id
+        description: La zona de subida tiene que existir en la tabla de zonas.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_zonas')
+                field: zone_id
+      - name: borough
+        data_tests:
+          - not_null
+
+  - name: respuesta
+    description: Las cuatro respuestas del TP, en una sola fila.
+    columns:
+      - name: p1_viajes_validos
+        data_tests:
+          - not_null
+      - name: p2_total_manhattan
+        data_tests:
+          - not_null
+      - name: p3_zona_top_sabado
+        data_tests:
+          - not_null
+      - name: p4_viajes_con_lluvia
+        data_tests:
+          - not_null

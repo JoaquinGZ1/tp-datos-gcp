@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: tp_raw
+    database: curso-datos-utn-510721
+    schema: tp_raw
+    tables:
+      - name: viajes
+      - name: clima
+
+  - name: zonas
+    database: bigquery-public-data
+    schema: new_york_taxi_trips
+    tables:
+      - name: taxi_zone_geom
