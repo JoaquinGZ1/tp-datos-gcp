@@ -1,3 +1,5 @@
+{{ config(severity='warn') }}
+
 -- Aviso (no corta el build): viajes válidos según la consigna, pero con valores
 -- imposibles o muy sospechosos para un taxi en Nueva York. No se excluyen, porque
 -- la consigna define el viaje válido con cinco reglas y agregar otras cambiaría
@@ -9,8 +11,6 @@
 --   · más de 6 pasajeros
 --   · propina negativa                (hoy no hay casos: queda como control)
 --   · total menor que la tarifa       (hoy no hay casos: queda como control)
-
-{{ config(severity='warn') }}
 
 with viajes as (
     select
